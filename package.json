@@ -1,0 +1,36 @@
+{
+  "name": "meadowstack-checks",
+  "version": "1.0.0",
+  "description": "Two checks for business apps written by a coding agent: which permission rules your tests would not miss, and which screens are hard to read.",
+  "license": "MIT",
+  "author": "Bohuslav Poláček, Meadowstack (https://meadowstack.com)",
+  "homepage": "https://github.com/meadowstack-studio/meadowstack-checks",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/meadowstack-studio/meadowstack-checks.git"
+  },
+  "type": "module",
+  "bin": {
+    "meadowstack-checks": "cli.mjs"
+  },
+  "exports": {
+    "./playwright": {
+      "types": "./screen-check/playwright.d.mts",
+      "default": "./screen-check/playwright.mjs"
+    },
+    "./screen-check.js": "./screen-check/screen-check.js",
+    "./package.json": "./package.json"
+  },
+  "engines": {
+    "node": ">=20.11"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "dependencies": {
+    "typescript": "6.0.3"
+  },
+  "devDependencies": {
+    "playwright": "1.63.0"
+  }
+}

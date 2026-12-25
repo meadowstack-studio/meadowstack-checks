@@ -1,0 +1,16 @@
+{
+  "name": "meadowstack-checks",
+  "displayName": "Meadowstack checks",
+  "version": "1.0.0",
+  "description": "Finds the permission rules your tests would not miss, attacks them, plans screens and roles before code, and checks how a screen reads.",
+  "author": {
+    "name": "Meadowstack",
+    "url": "https://meadowstack.com"
+  },
+  "homepage": "https://github.com/meadowstack-studio/meadowstack-checks",
+  "repository": "https://github.com/meadowstack-studio/meadowstack-checks",
+  "documentationUrl": "https://github.com/meadowstack-studio/meadowstack-checks#readme",
+  "supportUrl": "https://github.com/meadowstack-studio/meadowstack-checks/issues",
+  "license": "MIT",
+  "keywords": ["permissions", "authorization", "testing", "accessibility", "business apps"]
+}

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>Orders</title>
+    <style>
+      body { margin: 24px; color: #18181b; font: 14px/20px system-ui, sans-serif; }
+      table { width: 640px; border-collapse: collapse; }
+      th, td { padding: 8px 12px 8px 0; text-align: left; }
+      th { color: #a1a1aa; font-weight: 500; }
+      .customer { width: 120px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .new { width: 28px; height: 28px; padding: 0; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Orders</h1>
+      <button class="new"><svg width="12" height="12"><path d="M6 1v10M1 6h10" stroke="currentColor" /></svg></button>
+      <table>
+        <thead>
+          <tr><th>Order</th><th>Customer</th><th>Total</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>A-1</td><td><div class="customer">Harbour Lane Furniture</div></td><td>$1,420.00</td></tr>
+          <tr><td>A-2</td><td><div class="customer">Pine and Sons</div></td><td>$90.00</td></tr>
+          <tr><td>A-3</td><td><div class="customer">Oakfield Bakery</div></td><td>$11,300.00</td></tr>
+        </tbody>
+      </table>
+    </main>
+  </body>
+</html>

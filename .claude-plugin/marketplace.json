@@ -1,0 +1,15 @@
+{
+  "name": "meadowstack",
+  "description": "Checks and skills for business apps written with a coding agent.",
+  "owner": {
+    "name": "Meadowstack",
+    "url": "https://meadowstack.com"
+  },
+  "plugins": [
+    {
+      "name": "meadowstack-checks",
+      "source": "./",
+      "description": "Finds the permission rules your tests would not miss, attacks them, plans screens and roles before code, and checks how a screen reads."
+    }
+  ]
+}

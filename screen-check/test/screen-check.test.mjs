@@ -289,7 +289,9 @@ test("the README shows what the example really prints", () => {
   const readme = fs.readFileSync(new URL("../../README.md", import.meta.url), "utf8");
   const [, ...shown] = stdout.trim().split("\n");
   assert.ok(shown.length > 10, stdout);
-  assert.ok(readme.includes(shown.join("\n").trim()), stdout);
+  // Some system fonts give every figure the same width, and the finding about the table is shorter there.
+  const readmes = [readme, readme.replace(", figures of different widths", "")];
+  assert.ok(readmes.some((text) => text.includes(shown.join("\n").trim())), stdout);
 });
 
 /** Runs the command against a server that answers every address with one page. */

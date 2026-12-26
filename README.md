@@ -102,7 +102,8 @@ Chrome asks you to type `allow pasting` the first time.
 **In the terminal.** This uses the Playwright your app already has:
 
 ```bash
-npx github:meadowstack-studio/meadowstack-checks#v1.0.0 screen http://localhost:5173/orders --width 390,1440 --dark
+npx github:meadowstack-studio/meadowstack-checks#v1.0.0 screen \
+  http://localhost:5173/orders --width 390,1440 --dark
 ```
 
 This is the result for [one small page](screen-check/example/orders.html) with four faults:
@@ -179,6 +180,7 @@ test("orders read well", async ({ page }) => {
 - It reads the page as it stands: one width, one theme, what is open. Open the dialog before you check it.
 - Text on a picture or a gradient is counted, never judged.
 - Shadow roots, frames and movement made by scripts are not read.
+- It measures with the fonts of the computer it runs on. Figures can line up on a Linux server and not on a Mac.
 - It does not replace [axe](https://github.com/dequelabs/axe-core) or a person with a keyboard and a screen reader.
 
 ## In Claude Code
@@ -202,7 +204,7 @@ Any agent can follow [AGENTS.md](templates/AGENTS.md). [CLAUDE.md](templates/CLA
 - `npx` downloads this repository from GitHub and TypeScript from npm.
 - The skills are text files for your coding agent. They tell it to run the rule check and to write tests in your app.
 
-Needs Node 20.11 or newer. Tested on Linux with Node 20, 22 and 24. On Windows use WSL.
+Needs Node 20.11 or newer. Tested on Linux with Node 20, 22 and 24 and on macOS with Node 24. On Windows use WSL.
 
 ## Who makes it
 

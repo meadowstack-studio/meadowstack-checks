@@ -2,12 +2,12 @@
  * Deletes one permission rule at a time in a copy of the app and runs the app's tests.
  * Tests that still pass have not noticed: that rule can disappear in any later change and nobody finds out.
  */
-import { spawn } from "node:child_process";
+import { spawn, spawnSync } from "node:child_process";
 import fs from "node:fs";
 import { createRequire } from "node:module";
 import os from "node:os";
 import path from "node:path";
-import { makeCopies, repositoryOf } from "./copies.mjs";
+import { makeCopies, realPath, repositoryOf } from "./copies.mjs";
 import { findRules, withoutRule } from "./find-rules.mjs";
 import { SetupError } from "../setup-error.mjs";
 
@@ -101,7 +101,14 @@ function run(command, folder, { app, timeout, running }) {
   return new Promise((resolve) => {
     const started = performance.now();
     const own = process.platform !== "win32";
-    const child = spawn(command, { cwd: folder, env, shell: true, detached: own, stdio: ["ignore", "pipe", "pipe"] });
+    const child = spawn(command, {
+      cwd: folder,
+      env,
+      shell: true,
+      detached: own,
+      stdio: ["ignore", "pipe", "pipe"],
+      windowsHide: true,
+    });
     let output = "";
     let late = false;
     const keep = (chunk) => (output = (output + chunk).slice(-20_000));
@@ -111,7 +118,7 @@ function run(command, folder, { app, timeout, running }) {
     const kill = () => {
       try {
         if (own) process.kill(-child.pid, "SIGKILL");
-        else child.kill("SIGKILL");
+        else spawnSync("taskkill", ["/pid", String(child.pid), "/t", "/f"], { stdio: "ignore", windowsHide: true });
       } catch {
         // Already gone.
       }
@@ -139,7 +146,7 @@ export function listRules({ app, paths = [], ...options }) {
   if (!fs.existsSync(path.join(app, "package.json")))
     throw new SetupError(`There is no package.json in ${app}. Run the check in the folder of your app.`);
   const named = paths.map((given) => {
-    const [, file, line] = /^(.*?)(?::(\d+))?$/.exec(given);
+    const [, file, line] = /^(.*?)(?::(\d+))?$/.exec(given.split(path.sep).join("/"));
     return { file: file.replace(/^\.\//, "").replace(/\/$/, ""), line: Number(line) || 0 };
   });
   const files = sourceFiles(app, named);
@@ -177,7 +184,7 @@ export async function tryRules(list, { app, test, workers, timeout = 300, onStar
   const wanted = workers ?? Math.max(1, Math.min(4, Math.floor(os.availableParallelism() / 2)));
   const { folders, remove } = makeCopies(app, Math.min(wanted, rules.length));
   const running = new Set();
-  const context = { app: fs.realpathSync(app), timeout, running };
+  const context = { app: realPath(app), timeout, running };
   const stop = () => {
     for (const kill of running) kill();
     remove();

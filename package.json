@@ -1,6 +1,6 @@
 {
   "name": "meadowstack-checks",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Two checks for business apps written by a coding agent: which permission rules your tests would not miss, and which screens are hard to read.",
   "license": "MIT",
   "author": "Bohuslav Poláček, Meadowstack (https://meadowstack.com)",

@@ -26,7 +26,14 @@ const LEFT_OUT = new Set([
 const CACHES = new Set([".vite", ".vitest", ".cache", ".vite-temp"]);
 const MEDIA = /\.(png|jpe?g|gif|webp|avif|ico|mp4|webm|mov|mp3|wav|woff2?|ttf|otf|pdf|zip|gz|glb|psd)$/i;
 
-const link = (target, at) => fs.symlinkSync(target, at, fs.statSync(target).isDirectory() ? "junction" : "file");
+/** Links a folder or a file. Windows lets only an administrator link to a file, so there the file is copied. */
+function link(target, at) {
+  if (fs.statSync(target).isDirectory()) fs.symlinkSync(target, at, "junction");
+  else if (process.platform === "win32") fs.copyFileSync(target, at);
+  else fs.symlinkSync(target, at);
+}
+/** The path without links. The native call also spells out the short names of Windows, such as RUNNER~1. */
+export const realPath = (file) => fs.realpathSync.native(file);
 const inside = (folder, file) => {
   const way = path.relative(folder, file);
   return way !== "" && !way.startsWith("..") && !path.isAbsolute(way);
@@ -54,7 +61,7 @@ function linkPackages(from, to, app, copy) {
       continue;
     }
     if (!fs.existsSync(source)) continue;
-    const real = fs.realpathSync(source);
+    const real = realPath(source);
     const own = entry.isSymbolicLink() && inside(app, real) && !path.relative(app, real).includes("node_modules");
     if (own) fs.symlinkSync(path.join(copy, path.relative(app, real)), target, "junction");
     else link(source, target);
@@ -95,10 +102,11 @@ function copyApp(app, to) {
 
 /** Several copies at once. `remove` deletes them; links go, what they point to stays. */
 export function makeCopies(app, count) {
-  const root = fs.realpathSync(app);
+  const root = realPath(app);
   // Only the owner may read the folder: a copy holds the app's .env files too.
-  const home = fs.mkdtempSync(path.join(fs.realpathSync(os.tmpdir()), "rule-check-"));
-  const remove = () => fs.rmSync(home, { recursive: true, force: true, maxRetries: 3 });
+  const home = fs.mkdtempSync(path.join(realPath(os.tmpdir()), "rule-check-"));
+  // Windows frees the files of a stopped process a moment later, hence the retries.
+  const remove = () => fs.rmSync(home, { recursive: true, force: true, maxRetries: 10 });
   try {
     return {
       folders: Array.from({ length: count }, (_, index) => copyApp(root, path.join(home, String(index + 1)))),

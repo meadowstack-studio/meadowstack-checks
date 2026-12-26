@@ -24,7 +24,7 @@ node "${CLAUDE_PLUGIN_ROOT}/cli.mjs" rules --list
 ```
 
 If the list misses the app's own functions, name them: `--asks mayEdit --guards stopUnless`.
-When it finds no TypeScript, or outside Claude Code, use `npx github:meadowstack-studio/meadowstack-checks#v1.0.0 rules` instead.
+When it finds no TypeScript, or outside Claude Code, use `npx github:meadowstack-studio/meadowstack-checks#v1.0.1 rules` instead.
 
 Write the attacks as a short table: who, what, against which record, and the refusal you expect.
 
@@ -57,7 +57,7 @@ For one rule, give its place: `rules src/orders.ts:22`.
 ## 4. Go through what tests cannot see
 
 Read `${CLAUDE_PLUGIN_ROOT}/checklists/permissions.md`: 21 checks with the way to try each one.
-Outside Claude Code it is at https://github.com/meadowstack-studio/meadowstack-checks/blob/v1.0.0/checklists/permissions.md.
+Outside Claude Code it is at https://github.com/meadowstack-studio/meadowstack-checks/blob/v1.0.1/checklists/permissions.md.
 They cover sessions, files, the database's own policies, secrets, assistants and history.
 Answer each with yes, no, or not checked, and say how you know.
 

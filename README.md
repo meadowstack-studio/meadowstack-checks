@@ -19,10 +19,10 @@ Run it in the folder of your app:
 
 ```bash
 # list the rules it found, run nothing
-npx github:meadowstack-studio/meadowstack-checks#v1.0.0 rules --list
+npx github:meadowstack-studio/meadowstack-checks#v1.0.1 rules --list
 
 # delete them one by one and run your tests after each
-npx github:meadowstack-studio/meadowstack-checks#v1.0.0 rules
+npx github:meadowstack-studio/meadowstack-checks#v1.0.1 rules
 ```
 
 This is the result for the small app in [rule-check/example](rule-check/example), whose tests all pass:
@@ -102,7 +102,7 @@ Chrome asks you to type `allow pasting` the first time.
 **In the terminal.** This uses the Playwright your app already has:
 
 ```bash
-npx github:meadowstack-studio/meadowstack-checks#v1.0.0 screen \
+npx github:meadowstack-studio/meadowstack-checks#v1.0.1 screen \
   http://localhost:5173/orders --width 390,1440 --dark
 ```
 
@@ -138,7 +138,7 @@ Pages behind a sign-in need `--storage-state`, a [state saved by Playwright](htt
 **In your tests.**
 
 ```bash
-npm install --save-dev github:meadowstack-studio/meadowstack-checks#v1.0.0
+npm install --save-dev github:meadowstack-studio/meadowstack-checks#v1.0.1
 ```
 
 ```js
@@ -204,7 +204,7 @@ Any agent can follow [AGENTS.md](templates/AGENTS.md). [CLAUDE.md](templates/CLA
 - `npx` downloads this repository from GitHub and TypeScript from npm.
 - The skills are text files for your coding agent. They tell it to run the rule check and to write tests in your app.
 
-Needs Node 20.11 or newer. Tested on Linux with Node 20, 22 and 24 and on macOS with Node 24. On Windows use WSL.
+Needs Node 20.11 or newer. Tested on Linux with Node 20, 22 and 24, on Windows with Node 22 and 24, and on macOS with Node 24.
 
 ## Who makes it
 

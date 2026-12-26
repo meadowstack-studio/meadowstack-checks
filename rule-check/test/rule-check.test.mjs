@@ -5,6 +5,7 @@ import os from "node:os";
 import path from "node:path";
 import { after, test } from "node:test";
 import { fileURLToPath } from "node:url";
+import { makeCopies } from "../copies.mjs";
 import { timeLeft } from "../print.mjs";
 
 const root = fileURLToPath(new URL("../../", import.meta.url));
@@ -64,7 +65,7 @@ test("the README shows what the example really prints", () => {
 });
 
 test("a file and a line pick one rule, and one that is noticed ends with 0", () => {
-  const { status, stdout } = check(example, "src/orders.js:27");
+  const { status, stdout } = check(example, `${path.join("src", "orders.js")}:27`);
   assert.match(stdout, /1 of 1 rule noticed/);
   assert.equal(status, 0);
 });
@@ -110,10 +111,13 @@ test("tests that share one place run one after another", () => {
   const folder = app("shared", {
     "package.json": `{"name":"app","type":"module"}`,
     "a.js": `export const isAdmin = (user) => user.role === "admin";\nexport const isOwner = (user) => user.role === "owner";`,
-    "test.js": `import { isAdmin, isOwner } from "./a.js"; if (isAdmin({ role: "x" }) || isOwner({ role: "x" })) process.exit(1);`,
+    "test.js": `import fs from "node:fs"; import { isAdmin, isOwner } from "./a.js";
+fs.mkdirSync(${JSON.stringify(shared)});
+await new Promise((resolve) => setTimeout(resolve, 500));
+fs.rmdirSync(${JSON.stringify(shared)});
+if (isAdmin({ role: "x" }) || isOwner({ role: "x" })) process.exit(1);`,
   });
-  const command = `mkdir ${shared} || exit 1; sleep 0.5; rmdir ${shared}; node test.js`;
-  const { status, stdout } = check(folder, "--workers", "2", "--test", command);
+  const { status, stdout } = check(folder, "--workers", "2", "--test", "node test.js");
   assert.match(stdout, /tried one by one/);
   assert.match(stdout, /2 of 2 rules noticed/);
   assert.equal(status, 0);
@@ -128,7 +132,7 @@ test("a package of the same repository is changed in the copy, not read from the
     "apps/web/test.js": `import { isAdmin } from "@acme/rules"; if (isAdmin({ role: "member" })) process.exit(1);`,
   });
   fs.mkdirSync(path.join(folder, "node_modules/@acme"), { recursive: true });
-  fs.symlinkSync("../../packages/rules", path.join(folder, "node_modules/@acme/rules"));
+  fs.symlinkSync("../../packages/rules", path.join(folder, "node_modules/@acme/rules"), "junction");
   const { status, stdout } = check(folder);
   assert.match(stdout, /1 of 1 rule noticed/);
   assert.equal(status, 0);
@@ -144,6 +148,15 @@ test("an app in a monorepo finds the files around it", () => {
   });
   const { stdout, stderr } = check(path.join(folder, "apps/web"));
   assert.match(stdout, /1 of 1 rule noticed/, stderr);
+});
+
+test("a picture is linked, on Windows copied, and the original stays", () => {
+  const folder = app("picture", { "package.json": manifest("node --version"), "public/logo.png": "picture" });
+  const { folders, remove } = makeCopies(folder, 1);
+  const linked = fs.lstatSync(path.join(folders[0], "public/logo.png")).isSymbolicLink();
+  remove();
+  assert.equal(linked, process.platform !== "win32");
+  assert.equal(fs.readFileSync(path.join(folder, "public/logo.png"), "utf8"), "picture");
 });
 
 test("tests that never end count as noticed", () => {

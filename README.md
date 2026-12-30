@@ -193,6 +193,12 @@ test("orders read well", async ({ page }) => {
 - `/meadowstack-checks:review-permissions` maps the roles, writes attacks as tests, and proves with the rule check that the tests notice.
 - `/meadowstack-checks:plan-screens` asks seven questions at most, then writes one page: records, states, permissions and screens.
 
+Three things to ask once it is installed:
+
+- "Review the permissions of this app and find the rules no test would miss."
+- "Which rules in `src/orders.ts` could disappear without a failing test?"
+- "We need an app for purchase requests with approvals. Plan the roles and screens before any code."
+
 Codex reads the same skills from `.agents/skills` in your repository. Copy the two folders in [skills](skills) there.
 Any agent can follow [AGENTS.md](templates/AGENTS.md). [CLAUDE.md](templates/CLAUDE.md) points Claude Code to it.
 
